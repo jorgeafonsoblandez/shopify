@@ -13,10 +13,12 @@ python price_rules.py products_export_1.csv --tag summer --sale 20%
 python price_rules.py products_export_1.csv --tag summer --end-sale
 ```
 
+On Shopify's sample product file, with `--change +8% --round .99`:
+
 ```
 16 variants in 3 products get new prices (16 matched the filters)
   compare-at cleared on 1 variants (it would no longer be above the price)
-  the-band-t-shirt (Small / green): 19.99 -> 21.99
+  physical-product-the-band-t-shirt (Small / green): 19.99 -> 21.99
   ...
 import: price-update.csv  (Products > Import, tick 'Overwrite products with matching handles')
 log: price-changes.csv

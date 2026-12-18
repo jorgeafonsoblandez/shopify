@@ -11,13 +11,15 @@ Turns Shopify's orders export into a sales and retention report, offline and on 
 python orders_report.py orders_export_1.csv orders_export_2.csv
 ```
 
+On a generated export of 20,000 orders:
+
 ```
 Period                               2023-01-01 to 2024-12-30
 Orders                               20,000
 Net revenue (after refunds)          800,000.00 USD
 Average order value                  40.00 USD
 Customers (by email)                 4,961
-Repeat customer rate                 63.1%
+Repeat customer rate                 61.0%
 Revenue from returning customers     75.2%
 Median days to 2nd order             104
 ...

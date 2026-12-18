@@ -12,14 +12,18 @@ Tells you what runs out first, what to reorder now and how many, and which stock
 python reorder_planner.py --orders orders_export_1.csv --inventory inventory_export_1.csv --lead-time 21
 ```
 
+On the test fixture, with a 21-day lead time:
+
 ```
-842 variants in inventory, 15,310 line items sold; plan from the last 60 days
-  out_of_stock: 6, reorder_now: 19, ok: 512, overstock: 88, no_sales: 141
+5 variants in inventory, 151 line items sold; plan from the last 60 days
+  out_of_stock: 1, reorder_now: 1, ok: 0, overstock: 1, no_sales: 1
 
   status        days  order  product
-  out_of_stock     0     51  Hat [HAT-01]
-  reorder_now      9     84  Tee - S [TEE-S]
-  ...
+  out_of_stock     0     58  Hat
+  reorder_now     20     52  Tee - S [TEE-S]
+note: orders not counted: 1 canceled, 1 refunded
+note: 1 items sold in the window are not in the inventory file (custom items, deleted products or SKU changes), e.g. Custom engraving
+
 plan: reorder.csv
 ```
 
