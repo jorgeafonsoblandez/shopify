@@ -33,6 +33,7 @@ from urllib.parse import unquote, urljoin, urlparse
 from urllib.request import Request, urlopen
 
 USER_AGENT = "shopify-redirect-mapper/0.1"
+SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 SHOPIFY_MAX_REDIRECTS = 100_000  # 200,000,000 on Shopify Plus
 # Shopify refuses redirects from these paths.
 BLOCKED_PREFIXES = ("/apps", "/application", "/cart", "/carts", "/orders", "/services", "/shop")
@@ -57,6 +58,12 @@ def fetch(url: str, timeout: float) -> bytes:
         return resp.read()
 
 
+def sitemap_locs(root: ET.Element) -> list[str]:
+    """The <loc> of each <url> or <sitemap> entry; skips nested <image:loc> and similar."""
+    return [loc.text.strip() for entry in root for loc in entry
+            if loc.tag in ("loc", "{" + SITEMAP_NS + "}loc") and loc.text and loc.text.strip()]
+
+
 def urls_from_sitemap(data: bytes, timeout: float, seen: set[str] | None = None) -> list[str]:
     """Page URLs from sitemap XML, following a sitemap index over HTTP."""
     seen = seen if seen is not None else set()
@@ -64,7 +71,7 @@ def urls_from_sitemap(data: bytes, timeout: float, seen: set[str] | None = None)
         root = ET.fromstring(data)
     except ET.ParseError as exc:
         raise ValueError(f"not a valid sitemap: {exc}") from exc
-    locs = [el.text.strip() for el in root.iter() if el.tag.endswith("loc") and el.text]
+    locs = sitemap_locs(root)
     if not root.tag.endswith("sitemapindex"):
         return locs
     urls: list[str] = []

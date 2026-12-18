@@ -1,0 +1,29 @@
+# Daily price watch. Copy to .github/workflows/price-watch.yml in a repo that holds
+# price_watch.py and stores.txt (one store per line). Snapshots and changes.csv are
+# committed back, so the repo's history is the price history.
+name: price-watch
+
+on:
+  schedule:
+    - cron: "0 7 * * *"  # 07:00 UTC every day
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python price_watch.py --stores stores.txt
+      - name: Commit snapshots and changes
+        run: |
+          git config user.name "price-watch"
+          git config user.email "price-watch@users.noreply.github.com"
+          git add price-watch-data changes.csv 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "price-watch $(date -u +%F)"
+          git push

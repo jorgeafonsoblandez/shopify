@@ -25,6 +25,7 @@ from urllib.parse import urldefrag, urljoin, urlparse, urlunparse
 from urllib.request import Request, urlopen
 
 USER_AGENT = "seo-checker/0.1"
+SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 TITLE_MAX = 60
 DESCRIPTION_MAX = 160
 MAX_BODY_BYTES = 5_000_000
@@ -168,6 +169,12 @@ def is_crawlable(url: str, site: str) -> bool:
     return not path.endswith(ASSET_EXTENSIONS)
 
 
+def sitemap_locs(root: ET.Element) -> list[str]:
+    """The <loc> of each <url> or <sitemap> entry; skips nested <image:loc> and similar."""
+    return [loc.text.strip() for entry in root for loc in entry
+            if loc.tag in ("loc", "{" + SITEMAP_NS + "}loc") and loc.text and loc.text.strip()]
+
+
 def sitemap_urls(base: str, timeout: float, limit: int) -> list[str]:
     """Page URLs from /sitemap.xml, following a sitemap index (Shopify uses one)."""
     urls: list[str] = []
@@ -186,9 +193,7 @@ def sitemap_urls(base: str, timeout: float, limit: int) -> list[str]:
         except ET.ParseError:
             continue
         is_index = root.tag.endswith("sitemapindex")
-        for el in root.iter():
-            if el.tag.endswith("loc") and el.text:
-                (queue if is_index else urls).append(el.text.strip())
+        (queue if is_index else urls).extend(sitemap_locs(root))
     return urls[:limit]
 
 

@@ -13,8 +13,11 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import redirect_mapper as rm  # noqa: E402
 
 NEW_SITEMAP = """<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://store.example/</loc></url>
+  <url><loc>https://store.example/products/photo-frame</loc>
+    <image:image><image:loc>https://cdn.example/s/files/products/contact-form.jpg</image:loc></image:image></url>
   <url><loc>https://store.example/products/blue-cotton-shirt</loc></url>
   <url><loc>https://store.example/products/red-wool-hat</loc></url>
   <url><loc>https://store.example/collections/hats</loc></url>
@@ -67,7 +70,7 @@ class MappingTest(unittest.TestCase):
         self.assertIn("reserved", v["/shop/item/123-red-wool-hat"][3])
         self.assertIn("same slug on several", v["/green-socks"][3])
         self.assertIn("several close matches", v["/leather-wallet"][3])
-        self.assertIn("no similar", v["/contact-form"][3])
+        self.assertIn("no similar", v["/contact-form"][3])  # not matched to an <image:loc> file
         self.assertIn("/search.php", v)  # query dropped by default
         for old in v:
             self.assertNotIn(old, self.redirects)
