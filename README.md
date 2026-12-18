@@ -12,7 +12,11 @@ Small, practical tools for Shopify stores. Each one is a single Python file with
 | [speed-audit](speed-audit/) | Measures every script and stylesheet by source (theme, Shopify, app embeds, ScriptTag apps, third parties) and finds dead app scripts, render-blocking code and image problems. |
 | [price-watch](price-watch/) | Tracks competitors' (or your own) prices, sales, stock and new products run after run, into a CSV price history. |
 
-All tools write CSV reports you can open in Excel or Google Sheets.
+| [orders-report](orders-report/) | From the orders export: revenue by month, AOV, repeat rate, cohort retention, top products, discount code results, and customer segments for email campaigns. |
+| [reorder-planner](reorder-planner/) | From the orders and inventory exports: selling rate per SKU, days of stock left, what to reorder now and how many, and dead stock. |
+| [price-rules](price-rules/) | Bulk price changes (percent, fixed, sales, .99 rounding, margin floor) on a product export, written as a safe price-only import CSV. |
+
+The first seven read a store's public pages and feeds. The last three work offline from the CSV files Shopify admin exports, on any plan. All write CSV reports you can open in Excel or Google Sheets.
 
 ## Development
 
