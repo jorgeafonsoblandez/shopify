@@ -17,4 +17,9 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: pip install ruff
       - run: ruff check .
-      - run: python -m unittest discover -s seo-checker/tests -v
+      - name: Tests
+        run: |
+          for d in */tests; do
+            echo "== $d"
+            python -m unittest discover -s "$d" -v || exit 1
+          done
